@@ -46,16 +46,17 @@ monthly southern hemisphere climate data:
 ``` r
 library(climr)
 
-model <- fit(load_climr(type = "SH"), 
-             data_type = "monthly", 
-             fit_type = "smooth.spline")
+model <- fit(load_climr(type = "SH"),
+  data_type = "monthly",
+  fit_type = "smooth.spline"
+)
 #> Call:
 #> stats::smooth.spline(x = x$x, y = x$temp)
 #> 
-#> Smoothing Parameter  spar= 0.1091197  lambda= 1.153021e-08 (15 iterations)
-#> Equivalent Degrees of Freedom (Df): 149.5607
-#> Penalized Criterion (RSS): 15.96786
-#> GCV: 0.01082146
+#> Smoothing Parameter  spar= 0.1184467  lambda= 1.347194e-08 (16 iterations)
+#> Equivalent Degrees of Freedom (Df): 147.915
+#> Penalized Criterion (RSS): 16.11954
+#> GCV: 0.01089468
 ```
 
 Note that the data are dynamically obtained from NASA, hence the need

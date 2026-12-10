@@ -8,6 +8,8 @@ output:
 urlcolor: blue
 header-includes:
   \usepackage{amsmath}
+pkgdown:
+  as_is: true
 vignette: >
   %\VignetteIndexEntry{climr}
   %\VignetteEngine{knitr::rmarkdown}
@@ -45,13 +47,13 @@ Typically, these functions are applied sequentially. This vignette aims to demon
 
 ### Installation
 
-__climr__ will run in Windows, Mac OS X, or Linux. To install it, you first need to install [R](https://cran.r-project.org/). Installing [RStudio](https://www.posit.co/) as a nice desktop environment for using R is also recommended.
+__climr__ will run in Windows, Mac OS X, or Linux. To install it, you first need to install [R](https://cran.r-project.org/). Installing [RStudio](https://posit.co/) as a nice desktop environment for using R is also recommended.
 
 Once in R you can type at the R command prompt:
 
 ```{r, eval=FALSE}
 install.packages("remotes")
-remotes::install_github("Keefe-Murphy/climr", build_vignettes=TRUE)
+remotes::install_github("Keefe-Murphy/climr", build_vignettes = TRUE)
 ```
 
 to install the latest development version of the package from the __climr__ [GitHub page](https://github.com/Keefe-Murphy/climr). 
@@ -89,9 +91,10 @@ y_i \mid x_i &= \beta_0 + \beta_1 x_i + \epsilon_i\\
 where $y_i$ represents the temperature anomaly, $x_i$ represents the time points, $\epsilon_i$ is a homoscedastic Gaussian error term, and $\beta_0$ and $\beta_1$ are the intercept and slope parameters, respectively.
 
 ```{r}
-mod <- fit(sh_dat, 
-           data_type="yearly", 
-           fit_type="lm")
+mod <- fit(sh_dat,
+  data_type = "yearly",
+  fit_type = "lm"
+)
 ```
 
 Here, the slope parameter indicates that the temperature anomaly increases by approximately `r round(coef(mod$model)[2], 3)` degrees Celsius for each year in the considered range.
@@ -99,9 +102,10 @@ Here, the slope parameter indicates that the temperature anomaly increases by ap
 To instead fit smoothing splines to the monthly northern hemisphere data at quarterly intervals, both functions could be combined as follows:
 
 ```{r, eval=FALSE}
-mod2 <- fit(load_climr("NH"), 
-            data_type = "quarterly", 
-            fit_type = "smooth.spline")
+mod2 <- fit(load_climr("NH"),
+  data_type = "quarterly",
+  fit_type = "smooth.spline"
+)
 ```
 
 ## `plot()`
@@ -115,17 +119,19 @@ plot(mod)
 This too can be combined with the other functions
 
 ```{r loessplot, fig.cap="LOESS smoothing applied to global temperature anomaly data from NASA at monthly intervals", results="hide"}
-plot(fit(load_climr(), 
-         data_type = "monthly", 
-         fit_type = "loess"))
+plot(fit(load_climr(),
+  data_type = "monthly",
+  fit_type = "loess"
+))
 ```
 
 Figure \@ref(fig:loessplot) appears to indicate that the assumption of linearity from the linear `mod2` is inappropriate for these temperature data sets.
 
 ```{r, include=FALSE}
-mod3 <- fit(load_climr("SH"), 
-            data_type = "yearly", 
-            fit_type = "smooth.spline")
+mod3 <- fit(load_climr("SH"),
+  data_type = "yearly",
+  fit_type = "smooth.spline"
+)
 ```
 
 The output of the plot function - a nice `ggplot` - can also be returned invisibly, such that further modifications can be made by adding additional layers. Assuming, for instance, that `mod3` represents smoothing splines fitted to the southern hemisphere data at yearly intervals, we can type the following to modify the title of the plot.
@@ -138,7 +144,7 @@ p + ggtitle("Smoothing splines fit to yearly southern hemisphere\ntemperature an
 
 ```{r, include=FALSE}
 library(ggplot2)
-p <- plot(mod3) + 
+p <- plot(mod3) +
   ggtitle("Smoothing splines fit to yearly southern hemisphere\ntemperature anomaly data from NASA")
 ```
 

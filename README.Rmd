@@ -47,9 +47,10 @@ This is a basic example which shows you how to fit a smoothing spline to monthly
 ```{r example}
 library(climr)
 
-model <- fit(load_climr(type = "SH"), 
-             data_type = "monthly", 
-             fit_type = "smooth.spline")
+model <- fit(load_climr(type = "SH"),
+  data_type = "monthly",
+  fit_type = "smooth.spline"
+)
 ```
 
 Note that the data are dynamically obtained from NASA, hence the need for `load_climr()` to access the very latest data.

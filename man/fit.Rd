@@ -41,10 +41,10 @@ for objects of class \code{"climr_fit"}
 \examples{
 dat <- load_climr(type = "SH")
 mod1 <- fit(dat)
-mod2 <- fit(dat, data_type="monthly", fit_type="smooth.spline")
+mod2 <- fit(dat, data_type = "monthly", fit_type = "smooth.spline")
 
 # Additional named arguments to lm(), loess(), or smooth.spline() can also be used
-mod3 <- fit(dat, data_type="quarterly", fit_type="loess", span=0.5, degree=1)
+mod3 <- fit(dat, data_type = "quarterly", fit_type = "loess", span = 0.5, degree = 1)
 }
 \seealso{
 \code{\link{load_climr}}, \code{\link{plot.climr_fit}}, \code{\link[stats]{lm}},

@@ -22,8 +22,8 @@ Plots different types of fitted models for global or hemispheric data from NASA 
 \examples{
 dat <- load_climr(type = "SH")
 mod1 <- fit(dat)
-mod2 <- fit(dat, data_type="monthly", fit_type="smooth.spline")
-mod3 <- fit(dat, data_type="quarterly", fit_type="loess", span=0.5, degree=1)
+mod2 <- fit(dat, data_type = "monthly", fit_type = "smooth.spline")
+mod3 <- fit(dat, data_type = "quarterly", fit_type = "loess", span = 0.5, degree = 1)
 plot(mod1)
 plot(mod2)
 plot(mod3)
@@ -35,7 +35,7 @@ p <- plot(mod3)
 p +
   ylab("Temperature Anomaly (Celsius)") +
   theme_minimal() +
-  labs(colour="Temperature Difference")
+  labs(colour = "Temperature Difference")
 }
 }
 \seealso{
